@@ -4,8 +4,16 @@ import CartPage from "./pages/CartPage/CartPage";
 import CategoryPage from "./pages/CategoryPage/CategoryPage";
 import ProductPage from "./pages/ProductPage/ProductPage";
 import {BrowserRouter, Routes, Route} from 'react-router-dom';
+import { useEffect } from "react";
+import { useCategoryStore } from "./store/store";
+import './style.scss';
 
 function App() {
+  const getCategories = useCategoryStore(s => s.getCategories);
+
+  useEffect(()=>{
+      getCategories()
+  }, []);
   return (
     <BrowserRouter>
 
