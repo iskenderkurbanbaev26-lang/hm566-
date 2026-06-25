@@ -1,5 +1,6 @@
 import './card.scss';
 import { Link } from 'react-router-dom';
+import { useCartStore } from '../../store/store';
 
 const truncate = (text = '', max = 140) => {
     if (typeof text !== 'string') return '';
@@ -10,7 +11,8 @@ const truncate = (text = '', max = 140) => {
     return clean + '...';
 }
 
-const Card = ({product}) => {
+const Card = ({ product }) => {
+    const addCart = useCartStore((state) => state.addCart);
     const shortDescription = truncate(product.description, 140);
 
     return (
@@ -25,7 +27,7 @@ const Card = ({product}) => {
             <p className="card__category">{product.category}</p>
 
             <p className="card__price">${product.price}</p>
-            <button className="card__btn">buy</button>
+            <button className="card__btn" onClick={() => addCart(product)}>buy</button>
         </div>
     );
 }
