@@ -1,6 +1,7 @@
 import './card.scss';
 import { Link } from 'react-router-dom';
 import { useCartStore } from '../../store/store';
+import { toast } from 'react-toastify';
 
 const truncate = (text = '', max = 140) => {
     if (typeof text !== 'string') return '';
@@ -15,6 +16,11 @@ const Card = ({ product }) => {
     const addCart = useCartStore((state) => state.addCart);
     const shortDescription = truncate(product.description, 140);
 
+    const handleBuy = () => {
+        addCart(product);
+        toast.success(`"${product.title}" added to cart!`);
+    };
+
     return (
         <div className='card'>
             <img src={product.image} alt={product.title} className="card__img" />
@@ -27,7 +33,7 @@ const Card = ({ product }) => {
             <p className="card__category">{product.category}</p>
 
             <p className="card__price">${product.price}</p>
-            <button className="card__btn" onClick={() => addCart(product)}>buy</button>
+            <button className="card__btn" onClick={handleBuy}>buy</button>
         </div>
     );
 }

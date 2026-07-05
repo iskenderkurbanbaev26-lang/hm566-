@@ -6,6 +6,8 @@ import ProductPage from "./pages/ProductPage/ProductPage";
 import {BrowserRouter, Routes, Route} from 'react-router-dom';
 import { useEffect } from "react";
 import { useCategoryStore } from "./store/store";
+import { ToastContainer } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 import './style.scss';
 
 function App() {
@@ -18,6 +20,7 @@ function App() {
     <BrowserRouter>
 
       <Header />
+      <ToastContainer position="top-right" autoClose={3000} hideProgressBar={false} closeOnClick pauseOnHover />
 
       <Routes >
         <Route element={<HomePage />} path="/" />

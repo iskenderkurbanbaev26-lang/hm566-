@@ -1,9 +1,10 @@
-import { useCategoryStore } from "../../store/store";
+import { useCategoryStore, useCartStore } from "../../store/store";
 import { Link, useLocation } from "react-router-dom";
 import './header.scss';
 
 const Header = () => {
     const categories = useCategoryStore(s => s.categories);
+    const cart = useCartStore(s => s.cart);
     const location = useLocation();
 
     const isActive = (path) => {
@@ -14,6 +15,8 @@ const Header = () => {
         const encodedPath = path.split('/').map(segment => encodeURIComponent(segment)).join('/');
         return location.pathname === encodedPath;
     };
+
+    const cartCount = cart.reduce((acc, item) => acc + item.count, 0);
 
     return (
         <header className="header">
@@ -33,7 +36,14 @@ const Header = () => {
                         })
                     }
                   
-                    <Link className={`header__nav__link ${isActive('/cart') ? 'header__nav__link--active' : ''}`} to={'/cart'}>cart</Link>
+                    <Link className={`header__nav__link cart-link ${isActive('/cart') ? 'header__nav__link--active' : ''}`} to={'/cart'}>
+                        cart
+                        {cartCount > 0 && (
+                            <span className="cart-indicator">
+                                {cartCount > 9 ? '9+' : cartCount}
+                            </span>
+                        )}
+                    </Link>
                 </nav>
             </div>
         </header>
